@@ -794,6 +794,10 @@ The Thread Connect Team has compiled a list of common use cases and created exam
 
 While the TC Team has made every effort to make this as easy as possible, there may be cases where some modification will need to be made for the data flow to run. This will be a good opportunity to trace the data flow and understand its use case. Specific details on each of the examples are in the readme of the examples directory of this repo. 
 
+| Template      | Description   | Flowchart  |
+| ------------- | ------------- |------------|
+| Content Cell  | Content Cell  |Content Cell|
+
 ## Common Issues
 
 ## Troubleshooting
