@@ -1,52 +1,77 @@
-### Thread Connect (TC) User Guide
+# ThreadConnect User Guide
 
-This guide contains information on how to get started using Thread Connect (TC), from first starting out to more advanced topics on building complex data integrations. 
+This guide contains information on how to get started using ThreadConnect (TC), from first starting out to more advanced topics on building complex data integrations. 
+<br/>
 
 ### Table of Contents
-- [Thread Connect Overview](#thread-connect-overview)
-    - [What is TC](#what-is-tc)
-    - [What is TC Used For](#what-is-tc-used-for)
-    - [Why Use TC]($why-use-tc)
-- [Where to Get Help](#where-to-get-help)
-    - [Supporting Documentation](#supporting-documentation)
-    - [Predix Support](#predix-support)
-    - [Thread Connect Team](#thread-connect-team)
-- [Getting Started](#getting-started)
-    - [Subscribing to the Service](#subscribing-to-the-service)
-    - [Accessing the Canvas UI](#accessing-the-canvas-ui)
-    - [Navigating the UI](#navigating-the-ui)
-- [Setting Up Users and Permissions](#setting-up-users-and-permissions)
-    - [Managing Users](#managing-users)
-    - [User Groups](#user-groups)
-    - [Managing Permissions](#managing-permissions)
-    - [Global Level Policies](#global-level-policies)
-    - [Component Level Policies](#component-level-policies)
+<details><summary>ThreadConnect Overview</summary>
+
+<!-- [ThreadConnect Overview](#thread-connect-overview) -->
+- [What is TC](#what-is-tc)
+- [What is TC Used For](#what-is-tc-used-for)
+- [Why Use TC](#why-use-tc)
+</details>
+
+<details><summary>Where to Get Help</summary>
+
+<!-- [Where to Get Help](#where-to-get-help) -->
+- [Supporting Documentation](#supporting-documentation)
+- [Predix Support](#predix-support)
+- [ThreadConnect Team](#thread-connect-team)
+</details>
+
+<details><summary>Getting Started</summary>
+
+<!-- [Getting Started](#getting-started) -->
+- [Subscribing to the Service](#subscribing-to-the-service)
+- [Accessing the Canvas UI](#accessing-the-canvas-ui)
+- [Navigating the UI](#navigating-the-ui)
+</details>	
+
+<details><summary>Setting Up Users and Permissions</summary>
+
+<!-- [Setting Up Users and Permissions](#setting-up-users-and-permissions) -->
+- [Managing Users](#managing-users)
+- [User Groups](#user-groups)
+- [Managing Permissions](#managing-permissions)
+- [Global Level Policies](#global-level-policies)
+- [Component Level Policies](#component-level-policies)
+</details>
+
+<details><summary>Developing with ThreadConnect</summary>
+
+<!-- [Developing with ThreadConnect](#developing-with-threadconnect) -->
 - [Process Groups](#process-groups)
 - [Templates](#templates)
 - [Processors](#processors)
 - [Controller Services](#controller-services)
 - [File Resources](#file-resources)
 - [Starting and Stopping Data Flows](#starting-and-stopping-data-flows)
-- [Exposing an API](#exposing-an-api)
-    - [Paths and Ports](#paths-and-ports)
+- [Exposing a Web API](#exposing-a-web-api)
 - [Connecting to External Systems](#connecting-to-external-systems)
 - [Enterprise Connect](#enterprise-connect)
-- [Thread Connect Custom Extensions](#thread-connect-custom-extensions)
+- [ThreadConnect Custom Extensions](#thread-connect-custom-extensions)
 - [Setting Up Registry](#setting-up-registry)
     - [Versioning Data Flows](#versioning-data-flows)
 - [Trying Out Examples](#trying-out-examples)
-- [Common Issues](#common-issues)
+</details>
+
+<details><summary>Common Issues</summary>
+
+<!-- [Common Issues](#common-issues) -->
 - [Troubleshooting](#troubleshooting)
 - [Frequently Asked Questions](#frequently-asked-questions)
+</details>
 
+<br/><hr/><br/>
 
-## Thread Connect Overview
-### What is TC
-ThreadConnect(TC) is a containerized, elastic, fully managed, advanced Integration platform(IPaas) on the Predix Container Service(PCS) cloud that helps build, deploy, maintain, and monitor complex and data intensive integrations for a wide variety of commonly used data sources across Enterprises.
+# ThreadConnect Overview
+## What is TC
+ThreadConnect (TC) is a containerized, elastic, fully managed, advanced Integration  (IPaas) on the Predix Container Service (PCS) cloud that helps build, deploy, maintain, and monitor complex and data intensive integrations for a wide variety of commonly used data sources across Enterprises.
 
-As of now, the ThreadConnect Integration Platform as a Service(IPaaS) is available to all Predix Customers which was previously only available to the GE internal customers during the Beta release.
+As of now, the ThreadConnect Integration Platform as a Service (IPaaS) is available to all Predix Customers which was previously only available to the GE internal customers during the Beta release.
 
-### What is TC Used For
+## What is TC Used For
 Use ThreadConnect to build seamless data integrations within minutes using drag-and-drop configurable connectors and processors. Reduce development time, abstract the complexity of end-point connectivity, and eliminate the operational overhead of monitoring with elastic and auto-scaled in a containerized Infrastructure.
 
 User-friendly UI with its purpose-built, write-ahead log and content repository lets you design flows and run-time environments visually with horizontal scaling, guaranteed delivery, and resiliency built-in, out-of-the-box, and in real time.
@@ -65,27 +90,40 @@ Additional Features and Benefits
 - The content repository design provides a rolling buffer of history. Data is removed only as it ages or as space is needed, then it scales out by clustering many nodes together. 
 - System-to-system security at every point in a data-flow offers secure exchange through the use of protocols with encryption, such as 2-way SSL. 
 
-### Why Use TC
+## Why Use TC
 TC service can be used by any customers who need to integrate between disparate systems, across firewalls, and manage data across through these end points. There are number of Predix applications or services that need data from on premise systems or vice-versa in real-time. Instead of every application trying to integrate on its own, ThreadConnect abstracts the complexity of connectivity and provides reusable APIs to integrate Predix applications to on-premise Enterprise ERP systems. The out-of-the-box ThreadConnect has native connectors that can exchange real-time data natively using different protocols. Data flows in ThreadConnect can be  orchestrated by context-based routing and orchestration using reusable canonical models that are Industry standard.
 
+<br/>
+<a href="#top">Back to Top</a>
+<hr/><br/>
 
-## Where to Get Help
+# Where to Get Help
+
 ### Supporting Documentation
+_No content at this time._
+
 ### Predix Support
+_No content at this time._
+
 ### Thread Connect Team
+Contact <DigitalConnectThreadConnectTeam@ge.com> with questions and concerns.
+
+<br/>
+<a href="#top">Back to Top</a>
+<hr/><br/>
 
 
-## Getting Started
+# Getting Started
 
 ### Prerequisites
 1. Predix Account (Org and Space) created 
 2. Cloud Foundry CLI installed
 
 
-### Subscribing to the Service
+## Subscribing to the Service
 Once the prerequisites are met, you should be able to subscribe to the Thread Connect service via the Cloud Foundry CLI. The following steps should be followed to subscribe to the service:
 1. View the TC service in the Marketplace: `cf marketplace`
-2. Review the plans for TC, chose the one you want, and create a service instance: `cf create-service thread-connect <plan-you-want> <name-it>`
+2. Review the plans for TC, chose the one you want, and create a service instance: `cf create-service threadconnect <plan-you-want> <name-it>`
 3. Wait for the service to create. View the status of creation and details for the service: `cf service <what-you-named-it>`
 4. Once the instance is created, create a service key for the service: `cf create-service-key <your-service> <your-service-key>`
 5. View the service key to get the service instance VCAP details: `cf service-key <your-service> <your-service-key>`
@@ -105,10 +143,10 @@ From step 5, you should see output similar to the following:
 With the above information you have full access to the service instance, including accessing the application UI. 
 
 
-### Accessing the Canvas UI
+## Accessing the Canvas UI
 Once you have successfully created a TC service instance and created a service key to obtain the service instance info, you can access the UI for the service by copying the `TC-UI` link from the output. Example URL that you should see in your service key output is shown above. Paste the URL into the browser bar and you should be directed to the Thread Connect login screen.
 
-![TC Login Screen](https://github.com/thread-connect/tc-wiki/blob/master/img/tc-login.jpeg)
+![TC Login Screen](https://github.com/thread-connect/tc-wiki/blob/master/old_templates/img/tc-login.jpeg)
 
 The credentials for logging in as the root admin user are provided in the VCAP's that the UI URL was obtained from. Use the `Admin_Username` value for the User and the `Admin_Password` value for the Password. 
 
@@ -121,18 +159,18 @@ Note about the Root Admin User: the values for the provided Admin user cannot be
 Upon successful login, you will be redirected to the "Canvas UI" which is the main UI for the Thread Connect application. The UI will be referenced as the "Canvas" interchangably with the "UI" throughout the documentation.
 
 
-### Navigating the UI
+## Navigating the UI
 The Thread Connect UI is made up of multiple menus and toolbars each of which serving different purposes. When logging for the first time, many of the available options will be greyed at as Users and Permissions has not been set up yet. The reason behind this is to give the least amount of access to start and then add access as needed. Just enough access is provided at first to create the additional access that is needed for using the platform. 
 
-![TC Canvas UI](https://github.com/thread-connect/tc-wiki/blob/master/img/tc-canvas.jpeg)
+![TC Canvas UI](https://github.com/thread-connect/tc-wiki/blob/master/old_templates/img/tc-canvas.jpeg)
 
 The image above is a screen capture of the Canvas UI when logging in for the first time. The top level toolbar at the top of the Canvas is greyed out and cannot be used until the appropriate permissions have been set up. 
 
 Below is an image with the details of each of the components on the canvas as described in the [Apache NiFi User Guide](https://nifi.apache.org/docs/nifi-docs/html/user-guide.html#User_Interface). The images shown below are of a base Apache NiFi installation and are also available within the Apache NiFi User Guide. 
 
 
-![TC Canvas UI](https://github.com/thread-connect/tc-wiki/blob/master/img/tc-canvas-details.png)
-![TC Canvas UI](https://github.com/thread-connect/tc-wiki/blob/master/img/tc-canvas-details-contd.png)
+![TC Canvas UI](https://github.com/thread-connect/tc-wiki/blob/master/old_templates/img/tc-canvas-details.png)
+![TC Canvas UI](https://github.com/thread-connect/tc-wiki/blob/master/old_templates/img/tc-canvas-details-contd.png)
 
 
 - The top of the Canvas contains the Components toolbar for building integrations.
@@ -148,29 +186,34 @@ Below is an image with the details of each of the components on the canvas as de
 Additional information on the Canvas UI and specific details can be found within the [Apache NiFi documentation](https://nifi.apache.org/docs/nifi-docs/html/user-guide.html).
 
 
-## Setting Up Users and Permissions
+<br/>
+<a href="#top">Back to Top</a>
+<hr/><br/>
+
+
+# Setting Up Users and Permissions
 When first logging into the Canvas for the first time, much of the functionality is disabled by default. To enable all of the functionality needed, Users and Permissions will need to be set up. There are two key concepts with regard to Users and Permissions: Authentication (AuthN) and Authorization (AuthZ). Setting up Users is a two-step process for the time being. Future work is planned to stremline this. There are suggested patterns for setting up Users and Permissions which are suggested in this section. However, what works for one User might not be the best for the next. The key will be to understand how Users and Permissions work within Thread Connect and determine what will work best for your use case. 
 
 ## Managing Users
 Managing users is a two step process. To add a new user to the system, you need to log out first, and then navigate to the `Manage Users` link which is available at the Login Page. 
 
-![TC Login](https://github.com/thread-connect/tc-wiki/blob/master/img/tc-login.jpeg)
+![TC Login](https://github.com/thread-connect/tc-wiki/blob/master/old_templates/img/tc-login.jpeg)
 
 You will be redirected to the Admin Log In screen which will prompt for Admin credentials. The Admin Username and Password provided at service creation time must be used for this process.
 
-![TC Admin Login](https://github.com/thread-connect/tc-wiki/blob/master/img/tc-admin-login.jpeg)
+![TC Admin Login](https://github.com/thread-connect/tc-wiki/blob/master/old_templates/img/tc-admin-login.jpeg)
 
 Upon successful login to the Admin Log In page, you will be directed to the Manage Users screen. To add a new User, click on the Add User icon button on the right and provide the details for that user. 
 
 
-![Manage Users Dialog](https://github.com/thread-connect/tc-wiki/blob/master/img/add-user-dialog.jpeg)
-![Manage Users Screen](https://github.com/thread-connect/tc-wiki/blob/master/img/manage-users.jpeg)
+![Manage Users Dialog](https://github.com/thread-connect/tc-wiki/blob/master/old_templates/img/add-user-dialog.jpeg)
+![Manage Users Screen](https://github.com/thread-connect/tc-wiki/blob/master/old_templates/img/manage-users.jpeg)
 
 When you are finished adding the user(s), click the done button which will redirect you to main Thread Connect login screen. This is the first step in adding a user. As mentioned above, there are two concepts; authentication and authorization. Users are currently separated by this concept such that you will have to add a user to the authentication module (step 1) and then you will need to add the user to the authorization module (step 2).
 
 After adding the user(s) and being redirected to the regular log in screen, log back in as the admin user. Step 2 in the process will be to add the user(s) via the Global Menu by clicking the Global Menu (hamburger menu) on the top right of the Canvas, and then selecting the Users menu option. 
 
-![Gloabl Menu](https://github.com/thread-connect/tc-wiki/blob/master/img/global-menu.jpeg)
+![Global Menu](https://github./Thread-Connect/tc-wiki/blob/master/old_templates/img/global-menu.jpeg)
 
 ```
 NOTE: There should be at least 2 users that exist at first. These are system users that should not be modified. Modification of these users will cause the application to become unusable. **Do not edit the Admin user or any users that start with "CN"**
@@ -178,7 +221,7 @@ NOTE: There should be at least 2 users that exist at first. These are system use
 
 **Below is a screen capture of an example of the users that will be pre-existing that should not be modified:**
 
-![Initial Users](https://github.com/thread-connect/tc-wiki/blob/master/img/initial-users.jpeg)
+![Initial Users](https://github.com/thread-connect/tc-wiki/blob/master/old_templates/img/initial-users.jpeg)
 
 To add the new user(s), click on the add user icon button on the right side of the grid list and enter in the user name as it was entered in step one. The username must match exactly. Click OK when finished adding the username. 
 
@@ -186,11 +229,11 @@ To add the new user(s), click on the add user icon button on the right side of t
 NOTE: as a best practice and for easier user management, especially when assigning permissions to components, it is best to create User Groups first. Then when adding new users, you will create the new user as described above, but also assign the user to a group at creation time. See the User Groups section for details on creating User Groups. 
 ```
 
-![Add New User](https://github.com/thread-connect/tc-wiki/blob/master/img/add-new-user-step2.jpeg)
+![Add New User](https://github.com/thread-connect/tc-wiki/blob/master/old_templates/img/add-new-user-step2.jpeg)
 
 If User Groups have already been created prior to adding the new user, you can assign the new user to a group during user creation. The inverse is the same for when creating user groups. During the creation of a user group, you can assign any existing users to that group at creation time. 
 
-![Add New User with Group](https://github.com/thread-connect/tc-wiki/blob/master/img/add-user-with-group.jpeg)
+![Add New User with Group](https://github.com/thread-connect/tc-wiki/blob/master/old_templates/img/add-user-with-group.jpeg)
 
 Once the user has been added, permissions (authorization) will need to be added for the user before they are able to view the Canvas. See [Managing Permissions](#managing-permissions) for details. 
 
@@ -207,7 +250,7 @@ A guiding path for creating groups is to create groups that represent the users 
 
 Creating a new User Group is the same as creating a new user, only it doesn't require a two step process. User Groups can be created directly from the Global Menu on the Canvas, under the Users menu option. Click the add new user icon button, type in a name for the user group, and select the Group radio button. You can assign users that have already been created at this time by selecting the users from the list that will be present in the Add User dialog. Select the OK button when you are finished. 
 
-![Add New Group](https://github.com/thread-connect/tc-wiki/blob/master/img/add-new-group.jpeg)
+![Add New Group](https://github.com/thread-connect/tc-wiki/blob/master/old_templates/img/add-new-group.jpeg)
 
 To edit User Groups, select the pencil icon button from the grid that is in line with the User Group you want to edit. Make the needed changes and the select the OK button when finished. 
 
@@ -222,25 +265,25 @@ When first getting started, it is best to do a little testing to fully grasp the
 Example:
 Users and Groups that are currently set up: Admin-Group and Developer-Group. Each Group has one User. 
 
-![Admin Group](https://github.com/thread-connect/tc-wiki/blob/master/img/admin-group.jpeg)
-![Developer Group](https://github.com/thread-connect/tc-wiki/blob/master/img/developer-group.jpeg)
+![Admin Group](https://github.com/thread-connect/tc-wiki/blob/master/old_templates/img/admin-group.jpeg)
+![Developer Group](https://github.com/thread-connect/tc-wiki/blob/master/old_templates/img/developer-group.jpeg)
 
 The Currently set Global Scope polices for "view the UI":
 
-![Global Scope Example](https://github.com/thread-connect/tc-wiki/blob/master/img/global-scope-example.jpeg)
+![Global Scope Example](https://github.com/thread-connect/tc-wiki/blob/master/old_templates/img/global-scope-example.jpeg)
 
 Admin User view of the interface when logged in:
 
-![Admin View Example](https://github.com/thread-connect/tc-wiki/blob/master/img/admin-view-example.jpeg)
+![Admin View Example](https://github.com/thread-Connect/tc-wiki/blob/master/old_templates/img/admin-view-example.jpeg)
 
 Developer User view of the interface when logged in:
 
-![Developer View Example](https://github.com/thread-connect/tc-wiki/blob/master/img/developer-view-example.jpeg)
+![Developer View Example](https://github.com/thread-connect/tc-wiki/blob/master/old_templates/img/developer-view-example.jpeg)
 
 The Currently set Component Level polices for the two process groups on the Canvas:
 
-![Admin PG Policies](https://github.com/thread-connect/tc-wiki/blob/master/img/admin-pg-policies.jpeg)
-![Developer PG Policies](https://github.com/thread-connect/tc-wiki/blob/master/img/developer-pg-policies.jpeg)
+![Admin PG Policies](https://github.com/thread-connect/tc-wiki/blob/master/old_templates/img/admin-pg-policies.jpeg)
+![Developer PG Policies](https://github.com/thread-connect/tc-wiki/blob/master/old_templates/img/developer-pg-policies.jpeg)
 
 Becuase the Developer-Group only has permissions to see the Developer-Process-Group, any members of the Developer-Group cannot see any of the details of the Admin-Process-Group component. They are able to see that a component is there, but they cannot see any of the details of that process group (or anything within the process group at any depth level). Because the Admin-Group has permissions to both Process Groups, any member of that group has the ability to see any details within both process groups. 
 
@@ -272,6 +315,14 @@ view the policies | Allows users to view the list of users who can view and modi
 modify the policies | Allows users to modify the list of users who can view and modify a component
 retrieve data via site-to-site | Allows a port to receive data from NiFi instances
 send data via site-to-site | Allows a port to send data from NiFi instances
+
+
+<br/>
+<a href="#top">Back to Top</a>
+<hr/><br/>
+
+# Developing with ThreadConnect
+<br/>
 
 ## Process Groups
 When a dataflow becomes complex, it often is beneficial to reason about the DataFlow at a higher, more abstract level. ThreadConnect allows multiple components, such as Processors, to be grouped together into a Process Group. The Process Group provides a mechanism for grouping components together into a logical construct in order to organize the DataFlow in a way that makes it more understandable from a higher level. The following image highlights the different elements that make up the anatomy of a Process Group:
@@ -316,6 +367,9 @@ The Process Group consists of the following elements:
 
 Right click the Process Group to know more operations that can be perform with Process Group.
 
+<br/>
+Back to <a href="#top">Top</a> | <a href="#process-groups">Section Top</a>
+
 ## Templates
 Users have the ability very large and complex DataFlows using ThreadConnect. This is achieved by using the basic components: Processor, Funnel, Input/Output Port, Process Group, and Remote Process Group. These can be thought of as the most basic building blocks for constructing a DataFlow. At times, though, using these small building blocks can become tedious if the same logic needs to be repeated several times.
 
@@ -344,7 +398,7 @@ Click the find icon and use the File Selection dialog to choose while template f
 ![t7](https://github.build.ge.com/storage/user/24700/files/a24bf3fe-8604-11e8-85ba-4771dd195b6f)
 
 ### Instantiating a Template
-Once the Template has beeen created or imported , it is ready to be instantiated, or added to the canvas. This is accomplished by dragging the Template icon ![t8](https://github.build.ge.com/storage/user/24700/files/a2838c24-8604-11e8-9e5d-f251707fce98) from the Component Toolbar onto the canvas.
+Once the Template has been created or imported , it is ready to be instantiated, or added to the canvas. This is accomplished by dragging the Template icon ![t8](https://github.build.ge.com/storage/user/24700/files/a2838c24-8604-11e8-9e5d-f251707fce98) from the Component Toolbar onto the canvas.
 
 This will present the dialog to choose which Template to add to the canvas. After choosing the Template to add, simply click the "Add" button. The Template will be added to the canvas with the upper-left hand side of the Template being placed wherever the user dropped the Template icon.
 
@@ -366,6 +420,9 @@ Once it is decided that a Template is no longer needed, it can be easily removed
 
 ### Assigning Policies to a Template
 User can give access to whom this Template by creating policies such as view, modify , delete etc. Click on policies icon ![t12](https://github.build.ge.com/storage/user/24700/files/d02ef120-8606-11e8-9202-6b743da45ee5) to assign policies
+
+<br/>
+Back to <a href="#top">Top</a> | <a href="#templates">Section Top</a>
 
 ## Processors
 The Processor is the component that is used to listen for incoming data, pull data from external sources and publish data to external sources. In addition to working with data, it can perform the execution of data routing and data transformation in a given unit of work which results in either commit or rollback. The Processor is the basic building block used to comprise a dataflow.
@@ -473,9 +530,11 @@ The last tab in the Processor configuration dialog is the Comments tab. This tab
 
 ![image](https://github.build.ge.com/storage/user/24700/files/c4ba9ee2-6e5b-11e8-8652-b508527d60db)
 
+<br/>
+Back to <a href="#top">Top</a> | <a href="#processors">Section Top</a>
 
 ## Controller Services
-Controller Service are shared services that can be used by Procesors, Reporting Tasks, and the other Controller Services to utilize for configuration or task execution. Normally they provide access to a shared resource, such as a database or ssl context, or externally managed count. In a simplified view, Controller Service is a package of configuration parameters and code that does soemthing in the background. Some examples are :
+Controller Service are shared services that can be used by Processors, Reporting Tasks, and the other Controller Services to utilize for configuration or task execution. Normally they provide access to a shared resource, such as a database or ssl context, or externally managed count. In a simplified view, Controller Service is a package of configuration parameters and code that does soemthing in the background. Some examples are :
 1. Connections to external services, for instance databases and APIs, where the controller service encapsulates the connection parameters
 1. Record Readers/Writers that tell record processors how to interpret data formats
 1. Reporting Tasks that send statistics about ThreadConnect on a regular basis, for example to a monitoring service
@@ -515,7 +574,7 @@ The Properties tab lists the various properties that apply to the particular con
 
 The Comments tab is just an open-text field, where the user may include comments about the service. After configuring a Controller Service, click the Apply button to apply the configuration and close the window, or click the Cancel button to cancel the changes and close the window.
 
-###Adding Controller Services for Dataflows
+### Adding Controller Services for Dataflows
 Within the dataflow, to scope a Controller Service and limit it's availability, a Controller Service can be created within any Process Group. Controller Services created within a Process Group will be available to all descendent components. This means that the service will be available to all Processors and Controller Services defined in that Process Group and below. In a typical multi-tenant environment users permissions will typically be bound to a Process Group. By scoping the Controller Service in the same manner, it's usage is limited accordingly.
 
 To add a Controller Service for a dataflow, you can either right click a Process Group and select Configure, or click Configure from the Operate Palette.
@@ -571,6 +630,8 @@ The Comments tab is just an open-text field, where the user may include comments
 
 When you want to run the Reporting Task, click the Start button ![cs21](https://github.build.ge.com/storage/user/24700/files/98b7e162-8533-11e8-9a27-1119916c1da6).
 
+<br/>
+Back to <a href="#top">Top</a> | <a href="#controller-services">Section Top</a>
 
 ## File Resources
 One of the most powerful features of ThreadConnect is uploading user Files from their local file system to the instance of ThreadConnect. This provides a very simple mechanism for using user Files into Processors/Controller Services. Uploaded Files provide flexibility for users to easily upload Files and avoid the pain of manually placing them.
@@ -598,6 +659,9 @@ To reference a file abc.txt into Processors, wrtie $UserFileDirectory('abc.txt')
 
 ![fr6](https://github.build.ge.com/storage/user/24700/files/5fc1e7e8-85f8-11e8-89c5-c68df0dc1d46)
 
+<br/>
+Back to <a href="#top">Top</a> | <a href="#file-resources">Section Top</a>
+
 ## Starting and Stopping Data Flows
 TC is used to build seamless data integrations between systems. Dataflow in TC is referred as an automated and managed flow of information between systems. TC provides web-based user interface for design, control, feedback, and monitoring of dataflows.
 
@@ -624,7 +688,7 @@ Also on the Settings tab, set the Bulletin level to Info. This way, when the dat
 
 The dataflow should look like the following:
 
-![Dataflow Example](https://github.com/thread-connect/tc-wiki/blob/master/img/tc-example-dataflow.PNG)
+![Dataflow Example](https://github.com/Thread-Connect/tc-wiki/blob/master/old_templates/img/tc-example-dataflow.PNG)
 
 ### Starting a Component of Dataflow
 When a component is added to the canvas, it is in the Stopped state. In order to cause the component to be triggered, the component must be started. 
@@ -642,7 +706,7 @@ If starting a Process Group, all components within that Process Group (including
 
 Once started, the status indicator of a Processor will change to a Play symbol.
 
-![Starting DataFlow](https://github.com/thread-connect/tc-wiki/blob/master/img/starting-component.png)
+![Starting DataFlow](https://github.com/thread-connect/tc-wiki/blob/master/old_templates/img/starting-component.png)
 
 ### Stopping a Component of Dataflow
 A component can be stopped any time that it is running. A component is stopped by right-clicking on the component and clicking Stop from the context menu, or by selecting the component and clicking the Stop button in the Operate Palette.
@@ -653,7 +717,7 @@ Once stopped, the status indicator of a component will change to the Stop symbol
 
 Stopping a component does not interrupt its currently running tasks. Rather, it stops scheduling new tasks to be performed. The number of active tasks is shown in the top-right corner of the Processor.
 
-![Stopping DataFlow](https://github.com/thread-connect/tc-wiki/blob/master/img/stopping-component.png)
+![Stopping DataFlow](https://github.build.ge.com/thread-connect/tc-wiki/blob/master/old_templates/img/stopping-component.png)
 
 ### Enabling/Disabling a Component
 When a component is enabled, it is able to be started. Users may choose to disable components when they are part of a dataflow that is still being assembled, for example. Typically, if a component is not intended to be run, the component is disabled, rather than being left in the Stopped state. 
@@ -668,9 +732,9 @@ A component is then disabled by selecting the component and clicking the Disable
 
 Only Ports and Processors can be enabled and disabled.
 
-![Enable Component](https://github.com/thread-connect/tc-wiki/blob/master/img/enable-component.png)
+![Enable Component](https://github.com/thread-connect/tc-wiki/blob/master/old_templates/img/enable-component.png)
 
-![Disable Component](https://github.com/thread-connect/tc-wiki/blob/master/img/disable-component.png)
+![Disable Component](https://github.com/thread-connect/tc-wiki/blob/master/old_templates/img/disable-component.png)
 
 ### Monitoring of Dataflow
 TC provides a great deal of information about the DataFlow in order to monitor its health and status. The Status bar provides information about the overall system health. Processors, Process Groups, and Remote Process Groups provide fine-grained details about their operations. 
@@ -679,7 +743,10 @@ Connections and Process Groups provide information about the amount of data in t
 
 In a clustered environment, this information is available per-node or as aggregates across the entire cluster.  
 
-![TC Summary](https://github.com/thread-connect/tc-wiki/blob/master/img/tc-summary-dialog.PNG)
+![TC Summary](https://github.com/thread-connect/tc-wiki/blob/master/old_templates/img/tc-summary-dialog.PNG)
+
+<br/>
+Back to <a href="#top">Top</a> | <a href="#starting-and-stopping-data-flows">Section Top</a>
 
 ## Exposing a Web API
 Thread Connect offers the ability to expose a Web API endpoint directly from the canvas by using the HandleHTTPRequest processor. There are many use cases where this is desired and it is only a matter of dragging the processor onto the canvas and then configuring it based on the table below. A standard scheme is in place that must be followed for the endpoint to be made available. See the table below for details:
@@ -704,12 +771,17 @@ Example:
 
 HandleHttpRequest processor is configured for GET requests on port 8101. The application instance URL is `https://abc-123-thread-connect.some.cloud.com`. The web api endpoint is able to be accessed by making a GET request to the following: `https://abc-123-thread-connect.some.cloud.com/api/1/`. The web api endpoint would also be accessible with the following: `https://abc-123-thread-connect.some.cloud.com/api/1/some/additional/path/` since the base path is present (`/api/1/`).
 
+<br/>
+Back to <a href="#top">Top</a> | <a href="#exposing-a-web-api">Section Top</a>
 
 ## Connecting to External Systems
+_No content at this time._
 
 ## Enterprise Connect
+_No content at this time._
 
 ## Thread Connect Custom Extensions
+_No content at this time._
 
 ## Setting Up Registry
 When you subscribe for a new Thread Connect service instance, you are also provided with a TC-Registry instance inbuilt with it. This instance is basically an extended Nifi-Registry instance with some additional features. 
@@ -717,36 +789,38 @@ Once you successfully create a TC service instance and create a service key to o
 
 The first time you open Registry, it is empty as nothing has been created yet. You can save your data flows that you create in TC and categorize them into buckets. Buckets have to be created from the TC-Registry UI whereas you can save or version control a process group from TC-UI which we'll see later.
 
-![image](https://github.com/thread-connect/tc-wiki/blob/master/img/tc_registry_registry_empty.png)
+![image](https://github.com/thread-connect/tc-wiki/blob/master/old_templates/img/tc_registry_registry_empty.png)
 
 To create a new bucket or check existing ones, you can click on the wrench icon on top right corner in TC-Registry UI.
 
-![image](https://github.com/thread-connect/tc-wiki/blob/master/img/tc_registry_create_new_bucket.png)
+![image](https://github.com/thread-connect/tc-wiki/blob/master/old_templates/img/tc_registry_create_new_bucket.png)
 
 Click on new bucket button, this opens a pop up window where you can fill in name of the bucket that you want to create. Once done, click on `CREATE`. 
 
-![image](https://github.com/thread-connect/tc-wiki/blob/master/img/tc_registry_add_new_bucket.png)
+![image](https://github.build.ge.com/thread-connect/tc-wiki/blob/master/old_templates/img/tc_registry_add_new_bucket.png)
 
 Once the bucket is created it will be listed in you buckets list.
 
-![image](https://github.com/thread-connect/tc-wiki/blob/master/img/tc_registry_new_bucket_list.png)
+![image](https://github.com/thread-connect/tc-wiki/blob/master/old_templates/img/tc_registry_new_bucket_list.png)
 
 To be able to version control your data flows in TC, you need to set up your registry URL in controller settings. To do this, click on the controller settings option from the menu in top right corner of TC-UI.
 
-![image](https://github.com/thread-connect/tc-wiki/blob/master/img/tc_registry_controller_settings.png)
+![image](https://github.com/thread-connect/tc-wiki/blob/master/old_templates/img/tc_registry_controller_settings.png)
 
 In the controller settings window that pops up, go to the registry clients tab. Here, all the TC registry instances will be listed. To link your TC-Registry instance provided while subscribing to TC, click on on the plus sign in the top right corner. 
 
-![image](https://github.com/thread-connect/tc-wiki/blob/master/img/tc_registry_controller_settings_menu.png)
+![image](https://github.com/thread-connect/tc-wiki/blob/master/old_templates/img/tc_registry_controller_settings_menu.png)
 
 In the Add Registry Client page, enter the name, URL and description of your TC-Registry instance and click on 'ADD'. 
 
-![image](https://github.com/thread-connect/tc-wiki/blob/master/img/tc_registry_add_registry_client.png)
+![image](https://github.com/thread-connect/tc-wiki/blob/master/old_templates/img/tc_registry_add_registry_client.png)
 
 You can now see your TC-Registry URL listed in the Registry Clients tab in controller settings menu.
 
-![image](https://github.com/thread-connect/tc-wiki/blob/master/img/tc_registry_new_bucket_list.png)
+![image](https://github.com/thread-connect/tc-wiki/blob/master/old_templates/img/tc_registry_new_bucket_list.png)
 
+<br/>
+Back to <a href="#top">Top</a> | <a href="#setting-up-registry">Section Top</a>
 
 ### Versioning Data Flows
 
@@ -756,21 +830,21 @@ Once you have added you TC-Registry URL as registry client, you can now version 
 
  To version a flow, make sure it is in process group. Right click the process group and select `version` and then `Start version control` from menu.
 
-![image](https://github.com/thread-connect/tc-wiki/blob/master/img/tc_registry_start_version_control.png)
+![image](https://github.com/thread-connect/tc-wiki/blob/master/old_templates/img/tc_registry_start_version_control.png)
 
  You'll see a new window open. In this `Save Flow Version` window you can select the bucket to use, name your flow and provide additional details. Click on `SAVE`.
 
-![image](https://github.com/thread-connect/tc-wiki/blob/master/img/tc_registry_add_version_control.png)
+![image](https://github.com/thread-connect/tc-wiki/blob/master/old_templates/img/tc_registry_add_version_control.png)
 
  You'll get a green tick on the process group once your flow is versioned.
 
-![image](https://github.com/thread-connect/tc-wiki/blob/master/img/tc_registry_version_controlled_pg.png)
+![image](https://github.build.ge.com/thread-connect/tc-wiki/blob/master/old_templates/img/tc_registry_version_controlled_pg.png)
 
 - To import a flow from bucket
 
 To import an already version controlled data flow from registry, drag a new process group icon from the toolbar. In the window that pops up, select import option. Select you bucket, flow name and the correct version and click `IMPORT`. You'll see your flow imported on the canvas.
 
-![image](https://github.com/thread-connect/tc-wiki/blob/master/img/tc_registry_import_flow.png)
+![image](https://github.build.ge.com/thread-connect/tc-wiki/blob/master/old_templates/img/tc_registry_import_flow.png)
 
 - To commit a new version for a flow:
 
@@ -784,6 +858,9 @@ To revert the flow to am earlier version, right click the process group. Select 
 
 To stop version control for you process group, right click the process group. Select `Version` and then `Stop version control.` 
 
+<br/>
+Back to <a href="#top">Top</a> | <a href="#versioning-data-flows">Section Top</a>
+
 ## Trying Out Examples
 The Thread Connect Team has compiled a list of common use cases and created example templates to help users get started in understanding the power of TC. The list will continue to grow and is by no means exhaustive. To try out one of the example templates, do the following:
 1. Clone or download this repo
@@ -794,12 +871,18 @@ The Thread Connect Team has compiled a list of common use cases and created exam
 
 While the TC Team has made every effort to make this as easy as possible, there may be cases where some modification will need to be made for the data flow to run. This will be a good opportunity to trace the data flow and understand its use case. Specific details on each of the examples are in the readme of the examples directory of this repo. 
 
-| Template      | Description   | Flowchart  |
-| ------------- | ------------- |------------|
-| Content Cell  | Content Cell  |Content Cell|
+<br/>
+<a href="#top">Back to Top</a>
+<hr/><br/>
 
-## Common Issues
+# Common Issues
+_No content at this time._
 
 ## Troubleshooting
+_No content at this time._
 
 ## Frequently Asked Questions
+_No content at this time._
+
+<br/><hr/><br/>
+<a href="#top">Back to Top</a>
