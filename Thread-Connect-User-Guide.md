@@ -784,7 +784,45 @@ Back to <a href="#top">Top</a> | <a href="#exposing-a-web-api">Section Top</a>
 _No content at this time._
 
 ## Enterprise Connect
-_No content at this time._
+One of the main usecases for Thread Connect is to be able to connect to external systems and be able to send & recieve data. Enterprise Connect(EC) establishes a secure channel between the endpoints to facilitate data transfer or data access between Source and Destination applications. ThreadConnect provides a seamless way to configure EC as a controller service, which can be used as a tool to connect any two endpoints. The potential end points behaving as client and server could be anything between two private cloud systems, a public and a private cloud system or even an on-prem system and a cloud system. 
+
+### Configure Enterprise Connect controller service
+
+EC controller service supports two modes namely Client and Server. Based on the requirement, controller service can be setup in either client or server mode. To Configure EC controller service, click the Global menu on the top right corner of the  UI canvas (as highlighted in the image). 
+
+![EC Global menu](https://github.com/thread-connect/tc-wiki/blob/master/docs/img/tc-global-menu-ec-access.PNG)
+
+Click "Controller Settings" in the drop-down menu which brings up separate dialog window. Switch to "Enterprise Connect" Tab of the Controller Settings window.
+
+![EC Setting tab](https://github.com/thread-connect/tc-wiki/blob/master/docs/img/tc-settings-tab-ec.png)
+
+To create a new EC controller service, clink on ![EC Add symbol](https://github.com/thread-connect/tc-wiki/blob/master/docs/img/tc-ec-add-symbol.png) button, to open the configuration window. The Configuration dialog contains required set of properties for setting up EC controller service as either client or server mode (based on the VCAP output, generated at the time of Enterprise Service creation).
+ 
+![EC Agent Dailog](https://github.com/thread-connect/tc-wiki/blob/master/docs/img/tc-ec-agent-config-tab.png)
+
+Based on the mode, additional fields must be provided on clicking "NEXT" button (Additional Properties for Client & Server mode respectively as shown in the images) 
+
+![EC Client mode](https://github.com/thread-connect/tc-wiki/blob/master/docs/img/tc-ec-client-mode.png)
+
+![EC Server mode](https://github.com/thread-connect/tc-wiki/blob/master/docs/img/tc-ec-server-mode.png)
+
+After filling out the required fields, click on "ADD" button. Once the EC controller service has been added, it can enabled by clicking ![EC Enable](https://github.com/thread-connect/tc-wiki/blob/master/docs/img/tc-ec-cs-enable.png) button and disabled using ![EC Disable](https://github.com/thread-connect/tc-wiki/blob/master/docs/img/tc-ec-cs-disable.png) button. The Enterprise Connect tab lists all the EC controller services that has been created. 
+
+![EC CS Lists](https://github.com/thread-connect/tc-wiki/blob/master/docs/img/tc-ec-cs-lists.png)
+
+To edit an existing EC controller service entry, click on ![EC Settings Button](https://github.com/thread-connect/tc-wiki/blob/master/docs/img/tc-ec-settings-button.png) settings button which opens a dialog window. Click on the "PROPERTIES" tab to view and edit the properties. Click "APPLY" button to save the changes. The properties are editable only when they disabled.
+
+After creating the controller service, the port value provided in the client/server mode must be used as the port to refer to the Destination/Source application respectively by any connectors or controller services of ThreadConnect which requires TCP connection. Providing wrong port causes the controller service to throw exceptions.
+
+``` 
+NOTE: As a Prerequisite, the EC controller service requires EC Predix Service - EC Gateway to be setup and ready to use.
+```
+
+### How to use Enterprise Connect controller service in a Flow
+
+To connect to a Database application, assuming EC Server & EC Gateway being setup and running.  EC controller service of ThreadConnect can be set up as Client to create a connection to the Server. In order to query the Database application from ThreadConnect, the DBCP controller service can be setup with the Listening port provided in the EC controller service (Client) configuration as shown below. This allows to create a direct connection from the client to server for data flow. Thereby reducing the need for setting up proxies and opening firewall.
+
+![EC Sample ](https://github.com/thread-connect/tc-wiki/blob/master/docs/img/tc-ec-sample.png)
 
 ## Thread Connect Custom Extensions
 _No content at this time._
